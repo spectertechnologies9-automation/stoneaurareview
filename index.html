@@ -43,7 +43,7 @@ const businessConfig = {
 
   review: {
     /* Things people can say they bought. Shown first, all optional. */
-    products: ["VSI jally", "M-Sand", "GSB wet mix", "Concrete sand", "Foundation stone", "Cobble stone", "Granite slabs", "Solid blocks"],
+    products: ["VSI jally", "M-Sand", "GSB wet mix", "Concrete sand", "Foundation stone", "Cobble stone", "Granite slabs"],
     /* Things that stood out. Keys must match the PHRASES table in the script. */
     keywords: ["Good quality material", "Consistent grading", "Right size for the job", "Clean material", "Accurate quantity",
                "On-time delivery", "Delivered to site", "Quick supply", "Fair rates", "Easy to order", "Good communication",
@@ -57,6 +57,10 @@ const businessConfig = {
 
   menuTitle: "Our materials",
   services: [
+  {
+    "name": "VSI 6 mm Jally",
+    "note": "Fine crushed stone aggregate from a VSI crusher, for work that needs small-sized aggregate."
+  },
   {
     "name": "VSI 12 mm Jally",
     "note": "Relatively uniform crushed stone for concrete where 12 mm aggregate is specified."
@@ -96,10 +100,6 @@ const businessConfig = {
   {
     "name": "Granite Slabs, 2 × 2 ft",
     "note": "Thick natural granite slabs for parking floors and outdoor paving."
-  },
-  {
-    "name": "6-Inch Solid Concrete Blocks",
-    "note": "Solid masonry blocks of cement, sand and stone aggregate for wall construction."
   }
 ],
 
@@ -400,7 +400,7 @@ textarea.rv-text { outline: none; overflow: hidden; }
     F.instagram && C.instagram && link("insta", "Instagram", "@" + prettyUrl(C.instagram).split("/").filter(Boolean).pop(), C.instagram),
     F.email && C.email && link("mail", "Email us", C.email, "mailto:" + C.email),
     F.website && C.website && link("globe", "Our website", prettyUrl(C.website), C.website),
-    F.services && (C.services || []).length && rowBtn("stone", C.menuTitle || "Our materials", "Jally, M-Sand, GSB, blocks and more", "services")
+    F.services && (C.services || []).length && rowBtn("stone", C.menuTitle || "Our materials", "Jally, M-Sand, GSB, cobble stone and more", "services")
   ].filter(Boolean).join("");
 
   const chip = (ic, label, act) => '<button class="chip" type="button" data-act="' + act + '">' + icon(ic) + "<span>" + label + "</span></button>";
